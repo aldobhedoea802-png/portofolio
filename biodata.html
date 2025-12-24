@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biodata Sci-Fi Ultimate Hologram</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body, html{
+  height:100%;
+  font-family:'Poppins', sans-serif;
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+  background:#0d0d0d;
+  color:#fff;
+  cursor:none;
+}
+
+/* ===== CANVAS BACKGROUND ===== */
+canvas#bgCanvas{
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor{
+  position:absolute;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  pointer-events:none;
+  background:rgba(0,255,255,0.7);
+  box-shadow:0 0 15px #0ff,0 0 30px #0ff;
+  transform:translate(-50%,-50%);
+  transition:0.2s;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  padding:20px 0;
+  z-index:100;
+  background:rgba(0,0,0,0.3);
+  backdrop-filter:blur(10px);
+}
+nav a{
+  color:#0ff;
+  text-decoration:none;
+  font-weight:700;
+  font-size:1.1rem;
+  padding:8px 20px;
+  border-radius:12px;
+  transition:0.3s;
+  text-shadow:0 0 10px #0ff,0 0 20px #0ff;
+  position:relative;
+  overflow:hidden;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  top:50%; left:50%;
+  width:0; height:100%;
+  background:rgba(255,255,255,0.1);
+  transform:translate(-50%,-50%);
+  transition:0.5s;
+  z-index:-1;
+}
+nav a:hover::after{ width:100%; }
+nav a.active{
+  color:#ff00ff;
+  text-shadow:0 0 15px #ff00ff,0 0 30px #ff00ff;
+}
+
+/* ===== SECTIONS ===== */
+section{
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  text-align:center;
+  padding:20px;
+  scroll-snap-align:start;
+  perspective:2000px;
+  transform-style: preserve-3d;
+  transition: transform 1s ease;
+}
+
+/* ===== BACKGROUND GRADIENT ===== */
+#home{ background: linear-gradient(135deg,#0ff,#ff0,#f0f); background-size:400% 400%; animation: gradientBG 20s ease infinite;}
+#biodata{ background: linear-gradient(135deg,#ff0,#f0f,#0ff); background-size:400% 400%; animation: gradientBG 20s ease infinite;}
+#galeri{ background: linear-gradient(135deg,#f0f,#0ff,#ff0); background-size:400% 400%; animation: gradientBG 20s ease infinite;}
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* ===== HOME ===== */
+#home h1{
+  font-size:4rem;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:20px;
+  color:#0ff;
+  text-shadow:0 0 15px #0ff,0 0 30px #0ff;
+  opacity:0;
+  transform:translateY(50px);
+  animation: fadeInUp 1s forwards 0.3s;
+}
+#home p{
+  font-size:1.7rem;
+  color:#ff0;
+  text-shadow:0 0 10px #ff0,0 0 20px #ff0;
+  opacity:0;
+  transform:translateY(50px);
+  animation: fadeInUp 1s forwards 0.6s;
+}
+button{
+  margin-top:15px;
+  padding:10px 25px;
+  font-size:1.1rem;
+  font-weight:600;
+  color:#0ff;
+  background:transparent;
+  border:2px solid #0ff;
+  border-radius:15px;
+  cursor:pointer;
+  text-shadow:0 0 5px #0ff,0 0 10px #0ff;
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+button::after{
+  content:"";
+  position:absolute;
+  top:50%; left:50%;
+  width:0; height:100%;
+  background:rgba(255,255,255,0.1);
+  transform:translate(-50%,-50%);
+  transition:0.5s;
+  z-index:-1;
+}
+button:hover::after{ width:120%; }
+button:hover{
+  color:#ff0;
+  text-shadow:0 0 15px #ff0,0 0 30px #ff0;
+  border-color:#ff0;
+}
+
+/* ===== BIODATA HOLOGRAM ===== */
+#biodata .avatar img{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  margin-bottom:20px;
+  border:4px solid #0ff;
+  box-shadow:0 0 20px #0ff,0 0 40px #0ff;
+  transition: transform 0.5s, box-shadow 0.5s;
+  transform-style: preserve-3d;
+}
+#biodata .avatar img:hover{
+  transform: scale(1.25) rotateY(25deg) rotateX(25deg);
+  box-shadow:0 0 60px #ff0,0 0 120px #ff0;
+}
+#biodata h2{
+  font-size:3rem;
+  margin-bottom:10px;
+  color:#ff00ff;
+  text-shadow:0 0 15px #ff00ff,0 0 30px #ff00ff;
+  opacity:0;
+  transform:translateY(50px);
+  animation: fadeInUp 1s forwards 0.3s;
+}
+#biodata p{
+  font-size:1.5rem;
+  margin-bottom:10px;
+  color:#0ff;
+  text-shadow:0 0 10px #0ff,0 0 20px #0ff;
+  opacity:0;
+  transform:translateY(50px);
+  animation: fadeInUp 1s forwards 0.5s;
+}
+.info{ text-align:center; margin-top:15px; font-size:1.2rem;}
+.info p{ margin:5px 0; opacity:0; transform:translateY(50px); animation: fadeInUp 1s forwards 0.7s; }
+
+/* ===== GALERI HOLOGRAM 3D ===== */
+#galeri h2{
+  font-size:3rem;
+  margin-bottom:30px;
+  color:#ff0;
+  text-shadow:0 0 15px #ff0,0 0 30px #ff0;
+  opacity:0;
+  transform:translateY(50px);
+  animation: fadeInUp 1s forwards 0.3s;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap:20px;
+  width:90%;
+  max-width:1200px;
+}
+.gallery-grid img{
+  width:100%;
+  border-radius:20px;
+  object-fit:cover;
+  transition: transform 0.5s, box-shadow 0.5s;
+  box-shadow:0 0 10px #0ff,0 0 20px #0ff;
+  cursor:pointer;
+  transform-style: preserve-3d;
+}
+.gallery-grid img:hover{
+  transform: scale(1.35) rotateY(30deg) rotateX(30deg);
+  box-shadow:0 0 90px #ff0,0 0 150px #ff0;
+  filter:brightness(1.5);
+}
+
+/* ===== ANIMASI ===== */
+@keyframes fadeInUp{
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav a{ font-size:1rem;}
+  #home h1{ font-size:2.8rem;}
+  #home p{ font-size:1.2rem;}
+  #biodata h2{ font-size:2.2rem;}
+  #biodata p{ font-size:1.1rem;}
+  #galeri h2{ font-size:2.2rem;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <a href="#home" class="active">Home</a>
+  <a href="#biodata">Biodata</a>
+  <a href="#galeri">Galeri</a>
+</nav>
+
+<section id="home">
+  <h1>Selamat Datang!</h1>
+  <p>Biodata Hologram</p>
+</section>
+
+<section id="biodata">
+  <div class="avatar">
+    <img src="Pictures/WhatsApp Image 2025-07-22 at 10.31.45_234f4ac7.jpg" alt="Foto Profil">
+  </div>
+  <h2>Aldo Feriansyah</h2>
+  <p>Web Developer</p>
+  <div class="info">
+    <p><strong>Umur:</strong> 19 Tahun</p>
+    <p><strong>Alamat:</strong> Jakarta, Indonesia</p>
+    <p><strong>Email:</strong> Bhedoea802@gmail.com</p>
+    <p><strong>Telepon:</strong> 085892233052</p>
+  </div>
+</section>
+
+<section id="galeri">
+  <h2>Galeri</h2>
+  <div class="gallery-grid">
+    <img src="Pictures/WhatsApp Image 2025-07-22 at 10.31.45_234f4ac7.jpg" alt="Gambar 1">
+    <img src="Pictures/WhatsApp Image 2025-07-22 at 10.31.45_576b720a.jpg" alt="Gambar 2">
+    <img src="Pictures/WhatsApp Image 2025-07-22 at 10.31.47_938aba87.jpg" alt="Gambar 3">
+    <img src="Pictures/WhatsApp Image 2025-07-22 at 10.31.48_4adfaf6f.jpg" alt="Gambar 4">
+  </div>
+</section>
+
+<audio id="sfxHover" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+<audio id="sfxClick" src="https://www.soundjay.com/buttons/sounds/button-09.mp3"></audio>
+
+<script>
+// Nav active highlight
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('nav a');
+const sfxHover = document.getElementById('sfxHover');
+const sfxClick = document.getElementById('sfxClick');
+function playClick(){ sfxClick.currentTime=0; sfxClick.play(); }
+
+window.addEventListener('scroll', ()=>{
+  let current = '';
+  sections.forEach(section=>{
+    const sectionTop = section.offsetTop;
+    if(pageYOffset >= sectionTop - window.innerHeight/2){
+      current = section.getAttribute('id');
+    }
+  });
+  navLinks.forEach(link=>{
+    link.classList.remove('active');
+    if(link.getAttribute('href') === '#' + current){
+      link.classList.add('active');
+    }
+  });
+});
+
+// Canvas particle neon background
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particlesArray = [];
+const colors = ['#0ff','#ff0','#f0f','#ff00ff','#00ffdd'];
+class Particle{
+  constructor(x,y,size,color){
+    this.x=x; this.y=y; this.size=size; this.color=color;
+    this.speedX=(Math.random()-0.5)*2;
+    this.speedY=(Math.random()-0.5)*2;
+  }
+  update(){
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if(this.x<0 || this.x>canvas.width) this.speedX*=-1;
+    if(this.y<0 || this.y>canvas.height) this.speedY*=-1;
+  }
+  draw(){
+    ctx.fillStyle=this.color;
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+function init(){
+  particlesArray=[];
+  for(let i=0;i<400;i++){
+    let size=Math.random()*3+1;
+    let x=Math.random()*canvas.width;
+    let y=Math.random()*canvas.height;
+    let color=colors[Math.floor(Math.random()*colors.length)];
+    particlesArray.push(new Particle(x,y,size,color));
+  }
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particlesArray.forEach(p=>{p.update();p.draw();});
+  requestAnimationFrame(animate);
+}
+init();
+animate();
+window.addEventListener('resize', ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  init();
+});
+
+// Cursor hologram & parallax
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e=>{
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+
+  sections.forEach(section=>{
+    section.style.transform = `rotateY(${(e.clientX-window.innerWidth/2)*0.025}deg) rotateX(${-(e.clientY-window.innerHeight/2)*0.025}deg)`;
+  });
+
+  particlesArray.push(new Particle(e.clientX,e.clientY,2,colors[Math.floor(Math.random()*colors.length)]));
+});
+
+// Gallery hover sound & particle burst
+document.querySelectorAll('.gallery-grid img').forEach(img=>{
+  img.addEventListener('mouseenter',()=>{
+    sfxHover.currentTime=0; sfxHover.play();
+    for(let i=0;i<10;i++){
+      particlesArray.push(new Particle(img.getBoundingClientRect().x + Math.random()*img.width,
+                                      img.getBoundingClientRect().y + Math.random()*img.height,
+                                      Math.random()*3+1,
+                                      colors[Math.floor(Math.random()*colors.length)]));
+    }
+  });
+});
+</script>
+</body>
+</html>

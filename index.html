@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+</head>
+
+<body>
+
+    <div class="global-bg"></div>
+    <canvas id="particles"></canvas>
+
+   <!-- CUSTOM CURSOR -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<div class="cursor-trail"></div>
+
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">DAMM!!</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#project">Project</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME -->
+<section class="hero god" id="home">
+
+    <!-- FX -->
+    <div class="neon-wave"></div>
+    <div class="vignette"></div>
+
+    <!-- CONTENT -->
+    <div class="god-inner" data-tilt>
+        <span class="god-badge">CRAFTED DIGITAL EXPERIENCE</span>
+
+
+        <h1 class="god-title glitch" data-text="ALDO FERIANSYAH">
+            ALDO FERIANSYAH
+        </h1>
+
+        <p class="god-desc">
+          Creating <span>clean</span>, <span>bold</span>, 
+          <span>digital interfaces</span>
+        </p>
+
+
+        <div class="god-actions">
+            <button class="btn god-btn magnetic"
+                onclick="document.querySelector('#about').scrollIntoView({behavior:'smooth'})">
+                ENTER PORTFOLIO
+            </button>
+
+            <a href="#project" class="btn god-outline magnetic">
+                VIEW WORK
+            </a>
+        </div>
+    </div>
+
+    <!-- SCROLL -->
+    <div class="god-scroll">
+        <div class="mouse"></div>
+        <span>SCROLL</span>
+    </div>
+
+</section>
+
+    <!-- ABOUT -->
+   <section class="about-max" id="about">
+
+  <!-- BACKGROUND FX -->
+  <div class="about-glow"></div>
+  <div class="about-inner">
+
+    <!-- FOTO -->
+    <div class="about-photo">
+      <img src="Pictures/WhatsApp Image 2025-07-22 at 10.31.48_4adfaf6f.jpg" alt="Aldo Profile">
+      <span class="photo-ring"></span>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="about-content">
+      <h2 class="about-title glitch" data-text="ABOUT ME">ABOUT ME</h2>
+
+      <p class="about-desc">
+  Saya berfokus membangun <span>frontend web</span>
+  dengan <span>desain yang rapi</span> dan
+  <span>pengalaman pengguna</span> yang matang.
+</p>
+
+
+
+      <!-- STATS -->
+      <div class="about-stats">
+        <div class="stat">
+          <h3>1+</h3>
+          <p>Years Learning</p>
+        </div>
+        <div class="stat">
+          <h3>21+</h3>
+          <p>Projects</p>
+        </div>
+        <div class="stat">
+          <h3>∞</h3>
+          <p>Creativity</p>
+        </div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="skills">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+      </div>
+
+      <a href="#project" class="btn magnetic">SEE MY WORK</a>
+    </div>
+
+  </div>
+</section>
+
+
+
+    <!-- PROJECT -->
+<!-- PROJECT -->
+<section class="project-max" id="project">
+
+  <!-- FX -->
+  <div class="project-glow"></div>
+  <div class="project-grid"></div>
+
+  <div class="project-inner">
+    <h2 class="project-title glitch" data-text="MY PROJECTS">
+      MY PROJECTS
+    </h2>
+
+    <p class="project-sub">
+  My projects over the <span>this year</span>
+</p>
+
+    <div class="project-cards">
+
+      <div class="project-card magnetic"> 
+        <div class="project-icon">📰</div>
+        <h3>News Website</h3>
+        <p>Website berita dengan tampilan modern dan penyajian informasi yang terstruktur.</p>
+       <a href="beranda.html" 
+     class="project-btn project-link w-100"> VIEW PROJECT</a>
+      </div>
+
+
+      <div class="project-card magnetic">
+    <div class="project-icon">🖼️</div>
+    <h3>Responsive Layout</h3>
+    <p>Desain yang menyesuaikan ukuran layar dari desktop hingga mobile.</p>
+    <a href="layout.html" 
+    class="project-btn project-link w-100">VIEW PROJECT</a>
+    </div>
+
+     <div class="project-card magnetic">
+    <div class="project-icon">📝</div>
+    <h3>Form Pendaftaran</h3>
+    <p>Form modern dengan layout rapi, efek interaktif, dan validasi otomatis.</p>
+    <a href="formpendaftran.html"
+    class="project-btn project-link w-100">VIEW PROJECT</a>
+    </div>
+
+
+      <div class="project-card magnetic">
+    <div class="project-icon">🖥️</div>
+    <h3>Mini Iframe</h3>
+    <p>Menguji embed iframe dengan konten rapi: Home, Profil, Kontak, Gallery.</p>
+    <a href="iframe.html" 
+    class="project-btn project-link w-100">VIEW PROJECT</a>
+    </div>
+
+
+      <div class="project-card magnetic">
+    <div class="project-icon">👤</div>
+    <h3>Biodata Neon</h3>
+    <p>Biodata interaktif dengan efek hologram & animasi neon futuristik.</p>
+    <a href="biodata.html" 
+    class="project-btn project-link w-100">VIEW PROJECT</a>
+    </div>
+
+
+     <div class="project-card magnetic">
+    <div class="project-icon">🎓</div>
+    <h3>Data Mahasiswa</h3>
+    <p>Daftar mahasiswa interaktif dengan fitur tambah, edit, dan hapus.</p>
+    <a href="pweb-19.html" 
+    class="project-btn project-link w-100">VIEW PROJECT</a>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<!-- CONTACT -->
+<section class="contact-max" id="contact">
+
+  <!-- FX -->
+  <div class="contact-glow"></div>
+  <div class="contact-grid"></div>
+
+  <div class="contact-inner">
+
+    <h2 class="contact-title glitch" data-text="CONTACT ME">
+      CONTACT ME
+    </h2>
+
+    <p class="contact-sub">
+      Have a <span>project</span>, <span>idea</span>, or want to
+      <span>collaborate</span>? Let’s talk.
+    </p>
+
+    <div class="contact-wrapper">
+
+      <!-- INFO -->
+      <div class="contact-info">
+        <div class="info-card magnetic">
+          <span>📧</span>
+          <h4>Email</h4>
+          <p>Bhedoea802@gmail.com</p>
+        </div>
+
+        <div class="info-card magnetic">
+          <span>📱</span>
+          <h4>Phone</h4>
+          <p>+62 085892233052</p>
+        </div>
+
+        <div class="info-card magnetic">
+          <span>📍</span>
+          <h4>Location</h4>
+          <p>Indonesia</p>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <form class="contact-form magnetic" id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">SEND MESSAGE</button>
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- NOTIFICATION -->
+  <div class="contact-toast" id="toast">
+    🚀 Message sent successfully!
+  </div>
+
+</section>
+
+
+
+
+    <!-- JS -->
+    <script src="js.js"></script>
+</body>
+</html>

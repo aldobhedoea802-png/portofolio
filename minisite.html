@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Iframe Tab</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+body {
+  background: linear-gradient(135deg, #00f5ff, #7c00ff);
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.wrapper {
+  width: 900px;
+  height: 500px;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 2px solid #00f5ff;
+  box-shadow: 0 0 20px #00f5ff, 0 0 40px #ff00a0;
+  backdrop-filter: blur(10px);
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  grid-template-rows: 50px 1fr 40px;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+}
+
+/* Header */
+header { grid-area: header; display:flex; justify-content:center; align-items:center; font-weight:bold; background: rgba(255,255,255,0.05); }
+
+/* Sidebar */
+aside { grid-area: sidebar; background: rgba(255,255,255,0.05); padding:10px; }
+aside ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+aside ul li a { color:white; text-decoration:none; cursor:pointer; transition:0.3s; }
+aside ul li a:hover { color:#ff00a0; }
+
+/* Main content */
+main { grid-area: main; padding:10px; overflow-y:auto; font-size:0.9em; }
+section { display:none; margin-bottom:15px; }
+section.active { display:block; }
+
+/* Gallery */
+.gallery-grid { display:flex; flex-wrap:wrap; gap:5px; }
+.gallery-grid img { width:70px; height:70px; border-radius:5px; object-fit:cover; transition: transform 0.3s, box-shadow 0.3s; }
+.gallery-grid img:hover { transform: scale(1.1); box-shadow: 0 0 10px #00f5ff, 0 0 20px #ff00a0; }
+
+/* Footer */
+footer { grid-area: footer; background: rgba(255,255,255,0.05); text-align:center; font-size:0.8em; padding:5px; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <header>ALDO Mini Website</header>
+
+  <aside>
+    <ul>
+      <li><a data-target="home">Home</a></li>
+      <li><a data-target="profil">Profil</a></li>
+      <li><a data-target="kontak">Kontak</a></li>
+      <li><a data-target="gallery">Gallery</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <section id="home" class="active">
+      <h3>Home</h3>
+      </p>
+    <td width="80%" valign="top">
+      <table width="100%" border="0" cellpadding="10" cellspacing="0">
+        <tr>
+          <td valign="top">
+            <font face="Times New Roman" size="6" color="#0000CC"><b>Pemrograman WEB dengan HTML</b></font>
+            <br><br>
+            <font face="Times New Roman" size="4" color="#8B0000"><b>Sistem Informasi</b></font>
+            <br>
+            <hr size="3" color="#0000CC" align="left" width="100%">
+            <font face="Times New Roman" size="6" color="#FF00FF">Selamat datang pada halaman website kami....</font>
+            <br><br>
+            <font face="Georgia" size="3">
+              Terimakasih anda telah bergabung dan berkunjung pada situs kami, kami berharap anda memperoleh informasi yang anda inginkan dan anda cari.
+            </font>
+            <br><br>
+            <font face="Georgia" size="2">
+              Situs ini berisi informasi sekitar materi yang berhubungan dengan programming web, diantaranya: HTML dan materi atau artikel lain sekitar web.
+            </font>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+    </section>
+
+    <section id="profil">
+      <h2 align="center">Profil Saya</h2>
+    <p align="center">
+        Nama  : <b>Aldo Feriansyah</b><br>
+        NIM   : <b>251011700564</b><br>
+        Hobi  :    main game<br>
+        Motto : <i>“Menyerah hanyalah untuk orang yang kalah”</i>
+    </p>
+    </section>
+
+    <section id="kontak">
+       <h2 align="center">Hubungi Saya</h2>
+    <p align="center">
+        Email : bhedoea802@gmail.com <br>
+        WhatsApp : +62 858-9223-3052 <br>
+        Instagram : <a href="https://www.instagram.com/aldofrsyh21_/" target="_blank">@aldofrsyh21_</a>
+    </p>
+    <hr width="50%">
+    <p align="center">Silakan hubungi saya jika ada kendala atau masalah</p>
+    </section>
+
+    <section id="gallery">
+      <h3>Gallery</h3>
+      <div class="gallery-grid">
+        <img src="Pictures/WhatsApp Image 2025-07-22 at 10.31.45_234f4ac7.jpg" alt="Gambar 1">
+        <img src="Pictures/WhatsApp Image 2025-07-22 at 10.31.45_576b720a.jpg" alt="Gambar 2">
+        <img src="Pictures/WhatsApp Image 2025-07-22 at 10.31.47_938aba87.jpg" alt="Gambar 3">
+        <img src="Pictures/WhatsApp Image 2025-07-22 at 10.31.48_4adfaf6f.jpg" alt="Gambar 4">
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; 2025 ALDO Web</footer>
+</div>
+
+<script>
+// Tab switching
+const links = document.querySelectorAll('aside ul li a');
+const sections = document.querySelectorAll('main section');
+
+links.forEach(link => {
+  link.addEventListener('click', () => {
+    const target = link.getAttribute('data-target');
+    sections.forEach(sec => sec.classList.remove('active'));
+    document.getElementById(target).classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>layout</title>
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">ALDO</div>
+  <ul>
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#fitur">Fitur</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimoni">Testimoni</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero-elite">
+  <div class="hero-bg"></div>
+
+  <div class="hero-inner reveal">
+    <span class="hero-badge">LAYOUT</span>
+
+    <h1 class="hero-title">
+      Crafting <span>Refined</span><br>
+      Web Layouts
+    </h1>
+
+    <p class="hero-desc">
+      Clean structure, modern aesthetics, and
+      carefully crafted visual hierarchy.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#fitur" class="btn primary">Explore Layouts</a>
+      <a href="#about" class="btn ghost">About Me</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span></span>
+  </div>
+</section>
+
+
+<!-- Fitur -->
+<section id="fitur" class="features-showcase">
+  <h2 class="title">fitur</h2>
+
+  <div class="showcase-grid">
+    <div class="showcase-card">
+      <span class="icon">✦</span>
+      <h3>Clean Structure</h3>
+      <p>Layout tertata dengan fokus dan keseimbangan visual.</p>
+    </div>
+
+    <div class="showcase-card">
+      <span class="icon">⬡</span>
+      <h3>Modern Visual</h3>
+      <p>Desain gelap, kontras elegan, dan detail halus.</p>
+    </div>
+
+    <div class="showcase-card">
+      <span class="icon">◎</span>
+      <h3>Fluid Motion</h3>
+      <p>Transisi lembut yang memberi rasa hidup.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ABOUT -->
+<section id="about" class="about-profile reveal">
+  <div class="about-wrapper">
+
+    <!-- PROFILE IMAGE -->
+    <div class="profile-box">
+      <img src="Pictures/WhatsApp Image 2025-07-22 at 10.31.47_938aba87.jpg" alt="Profile Photo">
+      <span class="profile-glow"></span>
+    </div>
+
+    <!-- ABOUT CONTENT -->
+    <div class="about-content">
+      <h2>About Me</h2>
+      <p>
+        Saya adalah <span>Frontend Developer</span> yang berfokus
+        membangun antarmuka web dengan
+        <span>desain modern</span>,
+        <span>struktur rapi</span>,
+        dan pengalaman pengguna yang terasa solid.
+      </p>
+
+      <div class="about-tags">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- TESTIMONI -->
+<section id="testimoni" class="testimonial-elite reveal">
+  <h2 class="section-title">What Clients Say</h2>
+
+  <div class="testimonial-grid">
+
+    <div class="testimonial-card">
+      <p class="quote">
+        “Desainnya rapi, modern, dan terasa premium.
+        Setiap detail diperhatikan dengan sangat baik.”
+      </p>
+      <span class="author">— Client A</span>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="quote">
+        “UI-nya clean dan smooth.
+        Website terasa mahal dan profesional.”
+      </p>
+      <span class="author">— Client B</span>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="quote">
+        “Responsif di semua device dengan animasi halus.
+        Pengalaman pengguna sangat nyaman.”
+      </p>
+      <span class="author">— Client C</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="section reveal">
+  <h2>Contact</h2>
+  <form id="contactForm">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Message" required></textarea>
+    <button type="submit">Send Message</button>
+    <p id="status"></p>
+  </form>
+</section>
+
+<footer>
+  © 2025 Aldo Feriansyah — Portfolio Pro
+</footer>
+
+<script src="layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Mahasiswa</title>
+<link rel="stylesheet" href="pweb-19.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h1>Data Mahasiswa</h1>
+</nav>
+
+<section class="container">
+    <div class="table-header">
+        <h2>Daftar Mahasiswa</h2>
+        <button class="btn-add" onclick="openForm()">Tambah Mahasiswa</button>
+    </div>
+
+    <table id="studentTable">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>NIM</th>
+                <th>Jurusan</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data akan muncul di sini -->
+        </tbody>
+    </table>
+</section>
+
+<!-- FORM MODAL -->
+<div id="formModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeForm()">&times;</span>
+        <h3>Tambah/Edit Mahasiswa</h3>
+        <input type="text" id="name" placeholder="Nama Mahasiswa">
+        <input type="text" id="nim" placeholder="NIM">
+        <input type="text" id="major" placeholder="Jurusan">
+        <button onclick="saveStudent()">Simpan</button>
+    </div>
+</div>
+
+<script src="pweb-19.js"></script>
+</body>
+</html>
